@@ -42,3 +42,6 @@ UR_*/
 /software/static_markers.csv
 /software/采集质量报告.md
 *.zip
+
+# Downloadable synthetic data for the project website
+!/website/assets/SIM_DEMO.zip

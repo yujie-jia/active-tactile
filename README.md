@@ -4,11 +4,17 @@
 
 把触觉相机的 **24 个标记点**、UR 机械臂的 **六维力与力矩**、**工具中心点（TCP）位移**和实验事件放在同一条时间轴上。拖动回放进度条，就能对照每一帧的局部形变和机械臂读数。
 
-[操作手册](software/README.md) · [模拟视频](software/data/SIM_DEMO/dashboard.mp4) · [三循环对照图](software/data/SIM_DEMO/实验数据对照.png) · [配置模板](software/config.example.yaml)
+[项目网站](https://active-tactile.zhilongwan666.chatgpt.site) · [网站源码](website/) · [操作手册](software/README.md) · [模拟视频](software/data/SIM_DEMO/dashboard.mp4) · [三循环对照图](software/data/SIM_DEMO/实验数据对照.png) · [配置模板](software/config.example.yaml)
 
 ![第二轮模拟停留时的触觉原图、标记点位移、热力图和力与位移曲线](docs/images/replay.png)
 
 **读图示例**　将回放拖到 **8.0 秒**，第二轮正处在最低点。左侧热图显示标记点的最大位移约为 **3 px**，右侧曲线显示 Fz 约为 **5 N**，TCP 相对 Z 位移约为 **−3 mm**。三者分别描述图像、力和运动。像素位移未经压力标定，TCP 位移也不能直接当作样品压入深度。
+
+## 交互演示
+
+[![Active Tactile 网站首页，点击访问私有站点](docs/images/website.jpg)](https://active-tactile.zhilongwan666.chatgpt.site)
+
+[在线回放](https://active-tactile.zhilongwan666.chatgpt.site/#replay) 可切换热力图与点阵，查看每个标记点的位移。站点和 GitHub 仓库分别管理访问权限。离线浏览时，下载并解压仓库，双击 [website/index.html](website/index.html) 即可运行，无需安装采集软件。详见[网站说明](website/README.md)。
 
 ## 第一次运行
 
