@@ -8,7 +8,7 @@ const sections = links.map(link => $(link.hash));
 function showNav(open) {
   header.classList.toggle('open',open);
   menu.setAttribute('aria-expanded',open);
-  menu.setAttribute('aria-label',open?'收起导航':'展开导航');
+  menu.setAttribute('aria-label',open?'Close navigation':'Open navigation');
   if(open) $('#nav a').focus({preventScroll:true});
 }
 menu.onclick = () => showNav(!header.classList.contains('open'));
@@ -23,7 +23,7 @@ document.addEventListener('keydown',e=>{
 });
 function scrollSpy(){
   const length=document.documentElement.scrollHeight-innerHeight;
-  header.classList.toggle('opaque',scrollY>28);
+  header.classList.toggle('opaque', $('#home').getBoundingClientRect().bottom < 64);
   $('#progress').style.transform='scaleX('+Math.max(0,Math.min(1,scrollY/length))+')';
   let active=sections.findLastIndex(section=>section.getBoundingClientRect().top<innerHeight*.34);
   if (length-scrollY<4) active=sections.length-1;
@@ -38,11 +38,11 @@ scrollSpy();
 
 // All positions refer to the uncropped laboratory photograph.
 const objects = [
-  ['拼插积木',36,23,'比较凸点和边缘附近的位移，观察相邻标记点能否分辨出重复的凸起。'],
-  ['中性笔',29,31.8,'圆柱形笔杆的接触区域较窄。沿着笔杆和垂直于笔杆的两个方向，位移分布有何不同？'],
-  ['仿制蛋糕',48,37.5,'观察圆弧表面接触时，形变从中心向周围扩展的过程，以及卸载后的恢复速度。'],
-  ['独立包装食品',50.4,54.8,'观察外膜褶皱引起的局部变化，区分包装表面和内部轮廓对触觉图像的影响。'],
-  ['袋装零食',64.2,70.3,'比较多轮接触中位移峰值的位置，留意袋内空气和内容物移动带来的变化。']
+  ['Building blocks',36,23,'Can the marker grid resolve individual studs? Compare the pattern near the studs with the straight edge of a block.'],
+  ['Gel pen',29,31.8,'A cylindrical barrel makes a narrow contact patch. Compare marker shifts along the barrel with shifts across it.'],
+  ['Replica cake',48,37.5,'Watch how deformation spreads from the center of the curved surface. How quickly do the markers recover after release?'],
+  ['Wrapped food',50.4,54.8,'A fold in the wrapper can produce a local peak. Look for narrow creases alongside the broader outline of the food.'],
+  ['Snack pouch',64.2,70.3,'Does the peak move between cycles? Air and loose pieces inside the pouch can redistribute as the bag changes shape.']
 ];
 let selection=-1;
 const items=objects.map(([name,x,y,note],i)=>{
@@ -79,8 +79,8 @@ select(2);
 const slider=$('#time'), toggle=$('#toggle');
 const duration=Number(slider.max);
 const cycles=$$('.cycles button');
-const holds=SIM.events.filter(event=>event[2]==='到达下端');
-const stages={'开始':'准备','下移':'下移','到达下端':'最低点停留','停留结束':'停留结束','返回':'返回','复位':'复位','结束':'结束'};
+const holds=SIM.events.filter(event=>event[2]==='Hold');
+const stages={Start:'Ready',Descent:'Descending',Hold:'Hold',Release:'Releasing',Return:'Returning',Reset:'Reset',End:'Complete'};
 let playing=false, time=Number(slider.value), request, lastTime;
 function closest(stream,t){
   let lo=0,hi=stream.length-1;
@@ -240,10 +240,10 @@ function render(t){
   $('#position').textContent=row[2].toFixed(2)+' mm';
   $('#now').textContent=time.toFixed(2).padStart(5,'0');
   const cycle=event?event[1]:1;
-  $('#phase').textContent='第'+cycle+'轮 · '+(event?stages[event[2]]:'静止');
+  $('#phase').textContent='Cycle '+cycle+' · '+(event?stages[event[2]]:'At rest');
   cycles.forEach((btn,i)=>btn.setAttribute('aria-pressed',i+1===cycle));
   slider.value=time; slider.style.setProperty('--pct',time*100/duration+'%');
-  slider.setAttribute('aria-valuetext',time.toFixed(2)+' 秒');
+  slider.setAttribute('aria-valuetext',time.toFixed(2)+' seconds');
   markers(frame); lines.forEach(line=>plot(line,row));
 }
 function tick(now){
@@ -256,8 +256,9 @@ function tick(now){
 function setPlaying(value){
   playing=value; cancelAnimationFrame(request);
   $('#toggle use').setAttribute('href',playing?'#pause':'#play');
-  toggle.setAttribute('aria-label',playing?'暂停':time>=duration?'重新播放':'播放');
+  toggle.setAttribute('aria-label',playing?'Pause':time>=duration?'Replay':'Play');
   if(playing){
+    embedded.pause();
     if(time>=duration) render(0);
     lastTime=performance.now(); request=requestAnimationFrame(tick);
   }
@@ -275,10 +276,14 @@ new ResizeObserver(()=>render(time)).observe($('.graphs'));
 document.addEventListener('visibilitychange',()=>{if(document.hidden)setPlaying(false)});
 render(time);
 
+const embedded=$('#inline-demo');
+embedded.addEventListener('play',()=>setPlaying(false));
+new IntersectionObserver(([entry])=>{if(!entry.isIntersecting)embedded.pause()}).observe(embedded);
 const box=$('dialog'),video=$('dialog video'),photo=$('dialog img');
 function openMedia(isVideo){
+  embedded.pause();
   setPlaying(false);
-  $('#media-title').textContent=isVideo?'三循环回放 · 模拟数据':'实验装置 · 现场全景';
+  $('#media-title').textContent=isVideo?'Three cycles · Simulation':'Experimental setup';
   video.hidden=!isVideo; $('dialog a').hidden=!isVideo; photo.hidden=isVideo;
   if(!isVideo) photo.src='assets/rig.webp';
   box.showModal();
@@ -295,4 +300,15 @@ box.onclick=e=>{
   if(e.target!==box)return;
   const rect=box.getBoundingClientRect();
   if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)box.close();
+};
+
+// Keep the native controls as a fallback, then show a clean poster before the first play.
+const startFilm=$('.start-film');
+embedded.controls=false;
+startFilm.hidden=false;
+startFilm.onclick=()=>{
+  embedded.controls=true;
+  startFilm.hidden=true;
+  embedded.play().catch(()=>{embedded.controls=true});
+  embedded.focus({preventScroll:true});
 };
