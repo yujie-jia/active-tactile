@@ -1,6 +1,6 @@
 # Active Tactile
 
-[Overview](https://active-tactile.zhilongwan666.chatgpt.site/#overview) · [Signal replay](https://active-tactile.zhilongwan666.chatgpt.site/#replay) · [Project README](../README.md)
+[Overview](https://active-tactile.zhilongwan666.chatgpt.site/#overview) · [Signal replay](https://active-tactile.zhilongwan666.chatgpt.site/#replay) · [Dataset on Hugging Face](https://huggingface.co/datasets/wzlllong/active-tactile-3cycles) · [Project README](../README.md)
 
 ![Active Tactile cover](../docs/images/website.jpg)
 
@@ -12,7 +12,7 @@ Open `index.html` directly after downloading the repository. Keep all files in t
 python3 -m http.server 4763 --directory website --bind 127.0.0.1
 ```
 
-The site runs without a build step, a camera, or a robot connection. The private site and GitHub repository have separate access controls. Pushing to GitHub does not update the hosted copy automatically.
+The site runs without a build step, a camera, or a robot connection. The website, GitHub repository, and Hugging Face dataset each require separate access. The Hugging Face link opens the experimental dataset. The Simulation Data button downloads the local simulated example. Pushing to GitHub does not update the hosted copy automatically.
 
 ## Explore the signals
 

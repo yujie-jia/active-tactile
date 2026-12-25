@@ -265,7 +265,7 @@ h2:not(.title):before{content:"";position:absolute;inset:1px auto 7px 0;width:4p
 .setup-grid dt{font-size:1.08rem;font-weight:600;letter-spacing:-.025em}
 .setup-grid dd{font-size:1rem;color:var(--muted);line-height:1.6;margin-top:4px}
 .setup-grid dl div+div{margin-top:17px}
-.resources{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:26px 0 64px}
+.resources{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:26px 0 64px}
 .resources>*{display:grid;grid-template-columns:auto 1fr;gap:6px 11px;padding-block:16px;border-block:1px solid var(--line);text-align:left;font-size:1.08rem;font-weight:560;letter-spacing:-.02em}
 .resources svg{color:var(--blue)}
 .resources small{grid-column:2;font-size:.92rem;color:var(--muted);font-weight:400}
@@ -281,6 +281,7 @@ footer{border-top:1px solid var(--line);padding-top:24px}
  .list button{font-size:1.05rem;padding-block:12px}
 }
 @media(max-width:870px){
+ .right .dataset{display:none}
  :root{--nav:60px}
  .paper{padding:0 5%}
  .section{padding-block:26px}
@@ -363,4 +364,32 @@ footer{border-top:1px solid var(--line);padding-top:24px}
 @media(max-width:370px){
  .intro p{font-size:.82rem;max-width:17ch}
  .intro{padding-left:5vw}
+}
+
+/* Dataset access is separate from the downloadable simulation. */
+.hug{display:inline-grid;place-items:center;width:1.25rem;height:1.25rem;font:1.13rem/1 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.actions a{white-space:nowrap}
+@media(min-width:871px){
+ .right{align-items:flex-start;flex-direction:column;gap:13px}
+}
+@media(max-width:1150px){
+ .actions{gap:9px}
+ .actions a{font-size:.92rem;padding:10px 12px;gap:7px}
+}
+@media(max-width:1100px) and (min-width:661px){
+ .resources{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 30px}
+ .resources>*:nth-child(n+3){border-top:none}
+}
+@media(max-width:1020px){
+ .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:520px;margin-inline:auto}
+}
+@media(max-width:530px){
+ .actions{gap:8px}
+ .extra{display:none}
+ .actions a{font-size:.89rem;padding:10px 4px;gap:6px}
+ .hug{font-size:1rem}
+}
+@media(max-width:415px){
+ .resources>*{grid-template-columns:auto 1fr;gap:4px 12px}
+ .resources small{grid-column:2}
 }

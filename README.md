@@ -4,7 +4,7 @@
 
 把触觉相机的 **24 个标记点**、UR 机械臂的 **六维力与力矩**、**工具中心点（TCP）位移**和实验事件放在同一条时间轴上。拖动回放进度条，就能对照每一帧的局部形变和机械臂读数。
 
-[项目网站](https://active-tactile.zhilongwan666.chatgpt.site) · [网站源码](website/) · [操作手册](software/README.md) · [模拟视频](software/data/SIM_DEMO/dashboard.mp4) · [三循环对照图](software/data/SIM_DEMO/实验数据对照.png) · [配置模板](software/config.example.yaml)
+[项目网站](https://active-tactile.zhilongwan666.chatgpt.site) · [Hugging Face 三循环数据集（私有）](https://huggingface.co/datasets/wzlllong/active-tactile-3cycles) · [网站源码](website/) · [操作手册](software/README.md) · [模拟视频](software/data/SIM_DEMO/dashboard.mp4) · [三循环对照图](software/data/SIM_DEMO/实验数据对照.png) · [配置模板](software/config.example.yaml)
 
 ![第二轮模拟停留时的触觉原图、标记点位移、热力图和力与位移曲线](docs/images/replay.png)
 
