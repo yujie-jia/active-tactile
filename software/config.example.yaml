@@ -1,0 +1,25 @@
+# Local hardware settings. Keep the addresses blank for offline use.
+pc_ip: ""
+robot_ip: ""
+robot_hz: 100
+# Match the V4L2 capture node by persistent ID and name, or by index and name.
+# Set these locally using ./run.sh cameras. -1 disables automatic selection.
+camera_by_id: ""
+camera_index: -1
+camera_name: "USB Camera: USB Camera"
+backend: V4L2
+# Zero uses the driver default.
+width: 0
+height: 0
+fps: 0
+baseline_s: 2
+match_ms: 60
+stale_ms: 500
+reserve_mb: 1024
+data_dir: data
+markers:
+  # first x, first y, column spacing, row spacing (normalized to frame)
+  grid: [0.3625, 0.21458333, 0.0953125, 0.12916667]
+  range_px: 5.0
+  floor_px: 0.35
+  min_score: 0.55

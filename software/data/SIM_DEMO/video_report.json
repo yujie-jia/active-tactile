@@ -1,0 +1,14 @@
+{
+  "files": [
+    "dashboard.mp4"
+  ],
+  "fps": 30,
+  "frames": 451,
+  "start_s": 0.0,
+  "end_s": 15.049868394,
+  "scene_offset_s": null,
+  "scene_missing": 0,
+  "tactile_missing": 0,
+  "sync": "host_receive",
+  "audio": false
+}

@@ -1,0 +1,44 @@
+# Workstation settings and generated files
+.venv/
+.env
+.env.*
+.venv-*/
+.vscode/
+.idea/
+*.log
+*.py[cod]
+__pycache__/
+.pytest_cache/
+.DS_Store
+*.pem
+*.key
+*.part.mp4
+/software/config.yaml
+/software/logs/
+/software/preview.png
+/software/live_check.png
+/markers_new.csv
+
+# Keep only the tracked simulator fixture. Never add real sessions or notes.
+/software/data/*
+!/software/data/SIM_DEMO/
+/software/data/SIM_DEMO/*
+!/software/data/SIM_DEMO/frames/
+!/software/data/SIM_DEMO/metadata.json
+!/software/data/SIM_DEMO/qc.json
+!/software/data/SIM_DEMO/validation.json
+!/software/data/SIM_DEMO/video_report.json
+!/software/data/SIM_DEMO/events.csv
+!/software/data/SIM_DEMO/robot.csv
+!/software/data/SIM_DEMO/camera_frames.csv
+!/software/data/SIM_DEMO/reference.png
+!/software/data/SIM_DEMO/dashboard.mp4
+!/software/data/SIM_DEMO/实验数据对照.png
+experiment_notes.json
+UR_*/
+
+# Local migration archives, legacy screenshots and old recordings
+/document/
+/software/static_markers.csv
+/software/采集质量报告.md
+*.zip

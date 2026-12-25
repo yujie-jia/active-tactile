@@ -1,0 +1,80 @@
+{
+  "version": "1.1",
+  "started": "2026-12-25T21:42:59.945703+08:00",
+  "config": {
+    "pc_ip": "",
+    "robot_ip": "SIM",
+    "robot_hz": 100,
+    "camera_index": 0,
+    "camera_name": "SIM",
+    "backend": "模拟",
+    "width": 0,
+    "height": 0,
+    "fps": 0,
+    "baseline_s": 2,
+    "match_ms": 60,
+    "stale_ms": 500,
+    "reserve_mb": 1024,
+    "data_dir": "data",
+    "markers": {
+      "grid": [
+        0.3625,
+        0.21458333,
+        0.0953125,
+        0.12916667
+      ],
+      "range_px": 5.0,
+      "floor_px": 0.35,
+      "min_score": 0.55
+    },
+    "mock": true,
+    "camera_path": ""
+  },
+  "camera": {
+    "width": 480,
+    "height": 360
+  },
+  "experiment": {
+    "name": "模拟三循环 · 最低点停留 1 秒",
+    "sample": "SIM",
+    "notes": "模拟位移和事件，非实测"
+  },
+  "reference": {
+    "frame_ns": 66890068879303,
+    "force": [
+      -0.05360557812691254,
+      -0.8397851946006323,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "xyz": [
+      0.20000000000000015,
+      0.10000000000000007,
+      0.4000000000000003
+    ],
+    "duration_s": 2,
+    "end_ns": 66890092063652
+  },
+  "status": "complete",
+  "units": {
+    "host_time_ns": "monotonic ns",
+    "controller_s": "s",
+    "force": "N",
+    "moment": "N m",
+    "position": "m",
+    "rotation": "rad",
+    "speed": "m/s, rad/s"
+  },
+  "packages": {
+    "ur_rtde": "1.6.6",
+    "numpy": "2.2.6",
+    "opencv-python-headless": "4.12.0.88",
+    "PySide6-Essentials": "6.9.3",
+    "pyqtgraph": "0.13.7"
+  },
+  "start_ns": 66890106114261,
+  "end_ns": 66905155982655,
+  "reason": ""
+}
