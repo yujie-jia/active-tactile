@@ -1,20 +1,52 @@
-![Active Tactile · 三循环模拟数据的 Fz 曲线](docs/images/signal.svg)
+# Touch What Matters · Active Tactile
 
-# 触觉实验台 · Linux
+机器人隔着两层海绵按压同一件物体三次。只改变模型收到的表示，能从 A–N 的 14 件候选物中认出哪一件？
 
-把触觉相机的 **24 个标记点**、UR 机械臂的 **六维力与力矩**、**工具中心点（TCP）位移**和实验事件放在同一条时间轴上。拖动回放进度条，就能对照每一帧的局部形变和机械臂读数。
+[在线审阅五种输入](https://yujie-jia.github.io/touch-what-matters/#experiments) · [Hugging Face 数据与试题](https://huggingface.co/datasets/jyj1007/touch-what-matters) · [评测代码与复现](benchmark/) · [网站源码](https://github.com/yujie-jia/touch-what-matters)
 
-[项目网站](https://active-tactile.zhilongwan666.chatgpt.site) · [Hugging Face 三循环数据集（私有）](https://huggingface.co/datasets/wzlllong/active-tactile-3cycles) · [网站源码](website/) · [操作手册](software/README.md) · [模拟视频](software/data/SIM_DEMO/dashboard.mp4) · [三循环对照图](software/data/SIM_DEMO/实验数据对照.png) · [配置模板](software/config.example.yaml)
+**Touch What Matters** evaluates 14-way recognition through foam. All five views use the same three recorded presses per object. The [benchmark guide](benchmark/) explains how to inspect a trial, run a fresh agent and reproduce the scores.
 
-![第二轮模拟停留时的触觉原图、标记点位移、热力图和力与位移曲线](docs/images/replay.png)
+## 先看一次真实按压
 
-**读图示例**　将回放拖到 **8.0 秒**，第二轮正处在最低点。左侧热图显示标记点的最大位移约为 **3 px**，右侧曲线显示 Fz 约为 **5 N**，TCP 相对 Z 位移约为 **−3 mm**。三者分别描述图像、力和运动。像素位移未经压力标定，TCP 位移也不能直接当作样品压入深度。
+打开[卤蛋的时空位移](https://yujie-jia.github.io/touch-what-matters/?object=N&view=R3#model-inputs)，暂停在保持起点。切换物体可以对照相同时刻。点「模型实收图片」可查看实际提交的匿名 JPEG。实物照片只供访客辨认。
 
-## 交互演示
+| 配置 | 每题的三次按压如何呈现 | 图片数 |
+| --- | --- | ---: |
+| R1 原始图像 | 静止参考帧，另加每次按压的 4 张时间拼图 | 13 |
+| R2 空间位移 | 每次按压各一张保持期中位位移场 | 3 |
+| R3 时空位移 | 全程 24 个点的水平和垂直位移时序，每次另有 80 个时刻的位移场 | 15 |
+| R4 力与行程 | 校正后的法向力时序、力与下压行程曲线、保持期局部图 | 3 |
+| R5 融合 | 按轮次组合 R3 和 R4 的原图 | 18 |
+| L0 纯语言对照 | 只给候选词表和任务要求 | 0 |
 
-[![Active Tactile 网站首页，点击访问私有站点](docs/images/website.jpg)](https://active-tactile.zhilongwan666.chatgpt.site)
+14 件实物各有一个摆放位置。每题首选决定 Top-1，第二、第三名用于补充统计。每种配置运行三轮。空压只用于检查系统响应。下压力同时受夹层、支撑、样品和设备影响，不能直接推断材料刚度。
 
-[在线回放](https://active-tactile.zhilongwan666.chatgpt.site/#replay) 可切换热力图与点阵，查看每个标记点的位移。站点和 GitHub 仓库分别管理访问权限。离线浏览时，下载并解压仓库，双击 [website/index.html](website/index.html) 即可运行，无需安装采集软件。详见[网站说明](website/README.md)。
+### A–N 识别结果
+
+主配置 R3 在 42 题中有 35 次首选纸巾，首选命中 3/42（7.14%），与均匀随机基准相同。R5 融合的 Top-3 最高，为 13/42（30.95%），首选也只命中 3 题。
+
+| View · 输入 | Top-1 | Top-2 | Top-3 |
+|---|---:|---:|---:|
+| R1 原始图像 | 3/42 (7.14%) | 5/42 (11.90%) | 9/42 (21.43%) |
+| R2 空间位移 | 3/42 (7.14%) | 5/42 (11.90%) | 9/42 (21.43%) |
+| R3 时空位移 | 3/42 (7.14%) | 8/42 (19.05%) | 10/42 (23.81%) |
+| R4 力与行程 | 2/42 (4.76%) | 5/42 (11.90%) | 7/42 (16.67%) |
+| R5 融合 | 3/42 (7.14%) | 7/42 (16.67%) | 13/42 (30.95%) |
+| L0 纯语言 | 3/42 (7.14%) | 4/42 (9.52%) | 9/42 (21.43%) |
+| Uniform · 均匀随机 | 7.14% | 14.29% | 21.43% |
+
+同一模型 gpt-6.3-astra，252 个独立试题会话。均匀随机行按候选数计算。[逐题作答与误差分析](benchmark/results/) · [在线结果](https://yujie-jia.github.io/touch-what-matters/#results)
+
+
+## 采集与回放软件 · Linux
+
+软件把触觉相机的 24 个标记点、UR 机械臂的六维力与力矩、工具中心点（TCP）位移和事件对齐到一条时间轴。下图来自随软件提供的模拟记录。上面的识别评测使用真实压测数据。
+
+[操作手册](software/README.md) · [模拟视频](software/data/SIM_DEMO/dashboard.mp4) · [配置模板](software/config.example.yaml) · [旧版离线模拟器](website/README.md) · [原始采集数据](https://huggingface.co/datasets/wzlllong/active-tactile-3cycles)
+
+![模拟记录中第二次按压的原图、标记点、位移热图、力与行程](docs/images/replay.png)
+
+将模拟回放拖到 8.0 秒，第二次按压正在最低点停留。热图显示最大位移约 3 px，曲线中 Fz 约 5 N，TCP 相对 Z 位移约 −3 mm。像素位移未经压力标定，末端行程包含空行程。
 
 ## 第一次运行
 

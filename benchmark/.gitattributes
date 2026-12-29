@@ -1,0 +1,6 @@
+# Preserve the bytes of the frozen files for reproducible hashes.
+protocol/** -text
+scoring/** -text
+pipeline/freeze.py -text
+pipeline/run.py -text
+results/** -text

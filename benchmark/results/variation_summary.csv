@@ -1,0 +1,4 @@
+signal,median_within,median_between,within_lt_between
+hold_px,0.227911,0.700109,13
+motion_px,0.146773,0.526452,13
+force_N,0.367904,1.380292,14

@@ -1,0 +1,26 @@
+{
+  "utc": "2026-12-29T15:37:26.258225+00:00",
+  "seed": 20261229,
+  "permutation_seed": 81817,
+  "permutations": 10000,
+  "model": "gpt-6.3-astra",
+  "interface": "codex exec --ephemeral",
+  "effort": "low",
+  "temperature": null,
+  "token_limit": null,
+  "replicates": 3,
+  "objects": 14,
+  "primary": "R3 top-1",
+  "schedules": "Within object and repeat, identical candidate permutation across R1–R5 and language only. Randomized trial order per replicate.",
+  "intent_to_evaluate": "Invalid or unreadable responses count as misses. No answer retries. At most two fresh retries for transport failures without any delivered prediction. Report failures.",
+  "transform": "Pillow LANCZOS thumbnail within 1280x1280, no upsampling. JPEG quality 90, 4:4:4. No EXIF.",
+  "hashes": {
+    "agent/trials.jsonl": "db69fcfdc33b73aa96c44a078efd79e06af18cbcf30aa9d92385957c3d7df524",
+    "agent/checksums.csv": "9dd13f302d60a0f106a93726b90b1dc9f305fa4589cf87732a179f8e7dc948f0",
+    "scoring/targets.csv": "fc481b53aee87276ba18297b50a8479f86805e1055d013f320a03a2dbca3fe50",
+    "protocol/vocabulary.csv": "53df90f84f7c86871a8d89028b4e36678f984e29f0b16a1c78504b3200b650a8",
+    "protocol/prompts.json": "77ab130f4a6dcf003781d0abc1fe82e045fdb2ab546cd6be05ddb87c0854c9c2",
+    "pipeline/freeze.py": "9cff31fef100360c9f0e25280a7ebc38db6be96d142552ed41fd0148a3778ed1",
+    "pipeline/run.py": "81a6c5e924c7049be3726853043e767ee4242fd63e07ff59c9d908deafaff137"
+  }
+}

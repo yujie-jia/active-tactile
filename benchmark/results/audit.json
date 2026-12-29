@@ -1,0 +1,16 @@
+{
+  "model": "gpt-6.3-astra",
+  "cli": [
+    "codex-cli 0.180.0-alpha.5.1"
+  ],
+  "effort": "low",
+  "scheduled": 252,
+  "session_ids_verified": 252,
+  "distinct_delivered_sessions": 252,
+  "attempts": 252,
+  "transport_retries": 0,
+  "unexpected_tools": 0,
+  "first_start": "2026-12-29T15:38:06.734181+00:00",
+  "last_end": "2026-12-29T16:14:26.842143+00:00",
+  "freeze_utc": "2026-12-29T15:37:26.258225+00:00"
+}
