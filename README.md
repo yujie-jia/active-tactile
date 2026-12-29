@@ -2,7 +2,7 @@
 
 机器人隔着两层海绵按压同一件物体三次。只改变模型收到的表示，能从 A–N 的 14 件候选物中认出哪一件？
 
-[在线审阅五种输入](https://yujie-jia.github.io/touch-what-matters/#experiments) · [Hugging Face 数据与试题](https://huggingface.co/datasets/jyj1007/touch-what-matters) · [评测代码与复现](benchmark/) · [网站源码](https://github.com/yujie-jia/touch-what-matters)
+[在线审阅五种输入](https://yujie-jia.github.io/touch-what-matters/#experiments) · [Hugging Face 数据与试题](https://huggingface.co/datasets/jyj1007/touch-what-matters) · [独立复算包](https://huggingface.co/datasets/jyj1007/touch-what-matters/resolve/main/reproduce.zip) · [评测代码与复现](benchmark/) · [网站源码](https://github.com/yujie-jia/touch-what-matters)
 
 **Touch What Matters** evaluates 14-way recognition through foam. All five views use the same three recorded presses per object. The [benchmark guide](benchmark/) explains how to inspect a trial, run a fresh agent and reproduce the scores.
 
