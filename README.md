@@ -12,7 +12,7 @@
 
 The robot presses each object three times without deliberate repositioning. A camera inside the probe tracks 24 markers. The robot records force and travel. We keep these measurements fixed and change what a multimodal model sees. The camera and motion views each yielded 3/42 correct first choices, yet they disagreed on every paired trial.
 
-<a href="https://yujie-jia.github.io/touch-what-matters/#film" target="_blank" rel="noopener noreferrer">Watch the film</a> · <a href="https://yujie-jia.github.io/touch-what-matters/#setup" target="_blank" rel="noopener noreferrer">See the setup</a> · <a href="https://yujie-jia.github.io/touch-what-matters/#team" target="_blank" rel="noopener noreferrer">Meet the team</a> · <a href="https://github.com/yujie-jia/touch-what-matters" target="_blank" rel="noopener noreferrer">Website source</a>
+<a href="https://yujie-jia.github.io/touch-what-matters/#film" target="_blank" rel="noopener noreferrer">Watch the film</a> · <a href="https://yujie-jia.github.io/touch-what-matters/#setup" target="_blank" rel="noopener noreferrer">Hardware &amp; Setup</a> · <a href="https://yujie-jia.github.io/touch-what-matters/#team" target="_blank" rel="noopener noreferrer">Meet the team</a> · <a href="https://github.com/yujie-jia/touch-what-matters" target="_blank" rel="noopener noreferrer">Website source</a>
 
 ## Experiments & Results
 
@@ -26,7 +26,7 @@ A participant explored the covered object with the palm or extended fingers for 
 
 ### 02　Human experiment results
 
-One participant identified **8/14** objects on the first choice and **10/14** within the first two or three choices. The person controlled contact location and repetition. The model received a fixed recording. This comparison cannot estimate a general human–model gap.
+One participant identified **8/14** objects on the first choice and **10/14** within the first two or three choices. Correct first choices contributed 6.20 expected hits and second choices added 0.50, giving an expected accuracy of **6.70/14 (47.86%)**. The person controlled contact location and repetition. The model received a fixed recording. This comparison cannot estimate a general human–model gap.
 
 ### 03　Model experiments
 
@@ -47,15 +47,17 @@ All objects use the same time grid and color scales. Marker magnitude spans 0–
 
 We ran `gpt-6.3-astra` in **252 fresh sessions**. Each view has three shuffled blocks of 14 objects, reusing one physical placement per object. The first choice is the primary score. Top-2 and Top-3 come from the same ranking. One malformed R5 response counts as a miss.
 
-| View | Top-1 | Top-2 | Top-3 |
-|---|---:|---:|---:|
-| R1 Camera | 3/42 (7.14%) | 5/42 (11.90%) | 9/42 (21.43%) |
-| R2 Hold field | 3/42 (7.14%) | 5/42 (11.90%) | 9/42 (21.43%) |
-| R3 Motion | 3/42 (7.14%) | 8/42 (19.05%) | 10/42 (23.81%) |
-| R4 Force and travel | 2/42 (4.76%) | 5/42 (11.90%) | 7/42 (16.67%) |
-| R5 Fusion | 3/42 (7.14%) | 7/42 (16.67%) | 13/42 (30.95%) |
-| L0 Text control | 3/42 (7.14%) | 4/42 (9.52%) | 9/42 (21.43%) |
-| Uniform guess | 7.14% | 14.29% | 21.43% |
+| View | Top-1 | Top-2 | Top-3 | Expected accuracy |
+|---|---:|---:|---:|---:|
+| R1 Camera | 3/42 (7.14%) | 5/42 (11.90%) | 9/42 (21.43%) | 2.90/42 (6.90%) |
+| R2 Hold field | 3/42 (7.14%) | 5/42 (11.90%) | 9/42 (21.43%) | 2.88/42 (6.86%) |
+| R3 Motion | 3/42 (7.14%) | 8/42 (19.05%) | 10/42 (23.81%) | 3.47/42 (8.26%) |
+| R4 Force and travel | 2/42 (4.76%) | 5/42 (11.90%) | 7/42 (16.67%) | 2.31/42 (5.50%) |
+| R5 Fusion | 3/42 (7.14%) | 7/42 (16.67%) | 13/42 (30.95%) | 3.93/42 (9.36%) |
+| L0 Text control | 3/42 (7.14%) | 4/42 (9.52%) | 9/42 (21.43%) | 3.00/42 (7.14%) |
+| Uniform guess | 7.14% | 14.29% | 21.43% | 7.14% |
+
+The model divides 100% among three candidates. **Expected accuracy** is the mean share assigned to the correct object across all 42 trials in a view. Unlisted objects and invalid responses contribute zero. <a href="https://yujie-jia.github.io/touch-what-matters/model/expected-accuracy.csv" target="_blank" rel="noopener noreferrer">Download human and model scores by rank (CSV)</a>
 
 R3, the prespecified primary view, favored tissues in 35/42 trials. R1 favored the egg in 34/42. R5 had the highest Top-3 count, but excluding the egg left both R3 and R5 at 10/39. Results apply to these objects at these placements.
 

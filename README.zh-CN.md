@@ -12,7 +12,7 @@
 
 机器人在同一位置隔着海绵连续按压三次，探头内相机跟踪 24 个标记点，机械臂记录力和行程。每种配置使用相同的实测记录，只改变模型看到的内容。原始图像和时空位移两组各答对 3/42 题，但 42 对首选答案没有一次相同。
 
-<a href="https://yujie-jia.github.io/touch-what-matters/#film" target="_blank" rel="noopener noreferrer">实验短片</a> · <a href="https://yujie-jia.github.io/touch-what-matters/#setup" target="_blank" rel="noopener noreferrer">实验装置</a> · <a href="https://yujie-jia.github.io/touch-what-matters/#team" target="_blank" rel="noopener noreferrer">项目团队</a> · <a href="https://github.com/yujie-jia/touch-what-matters" target="_blank" rel="noopener noreferrer">网站源码</a>
+<a href="https://yujie-jia.github.io/touch-what-matters/#film" target="_blank" rel="noopener noreferrer">实验短片</a> · <a href="https://yujie-jia.github.io/touch-what-matters/#setup" target="_blank" rel="noopener noreferrer">硬件与实验装置</a> · <a href="https://yujie-jia.github.io/touch-what-matters/#team" target="_blank" rel="noopener noreferrer">项目团队</a> · <a href="https://github.com/yujie-jia/touch-what-matters" target="_blank" rel="noopener noreferrer">网站源码</a>
 
 ## 实验与结果
 
@@ -26,7 +26,7 @@
 
 ### 02　人工实验结果
 
-一名受试者首选命中 **8/14**，前两项和前三项均为 **10/14**。人手可主动改变接触位置和按压次数，模型读取固定记录。该结果不足以估计一般性的人机差距。
+一名受试者首选命中 **8/14**，前两项和前三项均为 **10/14**。正确物体排第一时贡献 6.20 个期望命中，排第二时贡献 0.50 个。期望正确率为 **6.70/14（47.86%）**。人手可主动改变接触位置和按压次数，模型读取固定记录。该结果不足以估计一般性的人机差距。
 
 ### 03　模型实验
 
@@ -47,15 +47,17 @@
 
 使用 `gpt-6.3-astra` 运行 **252 个独立会话**。每种配置有 3 轮，每轮重新打乱 14 件物体的题目顺序，各轮复用同一份物理记录。十四选一首选决定主成绩。Top-2 和 Top-3 由同一次排序得出。R5 有一条格式错误按规则计错。
 
-| 配置 | Top-1 | Top-2 | Top-3 |
-|---|---:|---:|---:|
-| R1 原始触觉图像 | 3/42 (7.14%) | 5/42 (11.90%) | 9/42 (21.43%) |
-| R2 空间位移 | 3/42 (7.14%) | 5/42 (11.90%) | 9/42 (21.43%) |
-| R3 时空位移 | 3/42 (7.14%) | 8/42 (19.05%) | 10/42 (23.81%) |
-| R4 力与行程 | 2/42 (4.76%) | 5/42 (11.90%) | 7/42 (16.67%) |
-| R5 融合 | 3/42 (7.14%) | 7/42 (16.67%) | 13/42 (30.95%) |
-| L0 文字对照 | 3/42 (7.14%) | 4/42 (9.52%) | 9/42 (21.43%) |
-| 均匀随机 | 7.14% | 14.29% | 21.43% |
+| 配置 | Top-1 | Top-2 | Top-3 | 期望正确率 |
+|---|---:|---:|---:|---:|
+| R1 原始触觉图像 | 3/42 (7.14%) | 5/42 (11.90%) | 9/42 (21.43%) | 2.90/42 (6.90%) |
+| R2 空间位移 | 3/42 (7.14%) | 5/42 (11.90%) | 9/42 (21.43%) | 2.88/42 (6.86%) |
+| R3 时空位移 | 3/42 (7.14%) | 8/42 (19.05%) | 10/42 (23.81%) | 3.47/42 (8.26%) |
+| R4 力与行程 | 2/42 (4.76%) | 5/42 (11.90%) | 7/42 (16.67%) | 2.31/42 (5.50%) |
+| R5 融合 | 3/42 (7.14%) | 7/42 (16.67%) | 13/42 (30.95%) | 3.93/42 (9.36%) |
+| L0 文字对照 | 3/42 (7.14%) | 4/42 (9.52%) | 9/42 (21.43%) | 3.00/42 (7.14%) |
+| 均匀随机 | 7.14% | 14.29% | 21.43% | 7.14% |
+
+每题将 100% 分给三个候选项。**期望正确率**是正确物体所得权重在全部试题中的平均值。未选中或作答无效计 0%，各配置均保留 42 题。 <a href="https://yujie-jia.github.io/touch-what-matters/model/expected-accuracy.csv" target="_blank" rel="noopener noreferrer">下载按位次拆分的人工与模型得分 CSV</a>
 
 主配置 R3 有 35/42 次首选纸巾，R1 有 34/42 次首选卤蛋。R5 的 Top-3 最高。去掉卤蛋后 R3 与 R5 均为 10/39。结果仅适用于这组物体及其当前摆放。
 
