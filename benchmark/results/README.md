@@ -1,6 +1,6 @@
 # A–N object recognition · 十四选一识别
 
-[Experiment](https://yujie-jia.github.io/touch-what-matters/#experiments) · [Records](https://huggingface.co/datasets/jyj1007/touch-what-matters/tree/main/results) · [Recompute scores](https://huggingface.co/datasets/jyj1007/touch-what-matters/resolve/main/reproduce.zip) · [Project repository, access required](https://github.com/yujie-jia/active-tactile/tree/main/benchmark)
+[Experiment](https://yujie-jia.github.io/touch-what-matters/#experiments) · [Records](https://huggingface.co/datasets/jyj1007/touch-what-matters/tree/main/results) · [Recompute scores](https://huggingface.co/datasets/jyj1007/touch-what-matters/resolve/main/reproduce.zip) · [Public GitHub repository](https://github.com/yujie-jia/active-tactile/tree/main/benchmark)
 
 R3 put pocket tissues first in 35 of 42 trials. Its Top-1 score was 3/42 (7.14%), the uniform baseline. Fusion had the highest Top-3 score, 13/42 (30.95%), and 3/42 correct first choices.
 
