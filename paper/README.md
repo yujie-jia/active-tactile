@@ -8,7 +8,9 @@ NanoGenerator Group 6 · Research manuscript · December 2026
 
 ![Five input views of three repeated presses](overview.png)
 
-The main study covers 14 objects, five sensor views and a language-only control. [Appendix C](../benchmark/diagnostics/) examines 28 additional decisions with directed measurement requests. Its calls are separate from the [main results](../benchmark/results/).
+Sections IV and V describe the human and model protocols and report their results side by side. One participant explored 14 objects by touch. The model saw five views of the same three recorded presses per object, with a separate text-only control. Tables I and II show Top-1 through Top-3 and the average weight assigned to the correct answer. The two protocols allow different kinds of exploration.
+
+Appendix A documents the probe design, assembly and mounting on the UR7e. [Appendix C](../benchmark/diagnostics/) examines 28 additional decisions with directed measurement requests. Its calls are separate from the [main results](../benchmark/results/).
 
 ~~~bibtex
 @misc{nanogenerator2026touch,

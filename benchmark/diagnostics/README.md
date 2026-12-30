@@ -1,6 +1,6 @@
 # Can the model read the R5 measurements?
 
-<a href="https://yujie-jia.github.io/touch-what-matters/paper/Touch-What-Matters.pdf#page=11" target="_blank" rel="noopener noreferrer">Paper, Appendix C</a> · <a href="https://yujie-jia.github.io/touch-what-matters/#model-inputs" target="_blank" rel="noopener noreferrer">Explore the images</a> · [Main scores](../results/) · <a href="https://huggingface.co/datasets/jyj1007/touch-what-matters/resolve/main/agent-inputs.zip" target="_blank" rel="noopener noreferrer">Download the frozen images</a>
+<a href="https://yujie-jia.github.io/touch-what-matters/paper/Touch-What-Matters.pdf#page=13" target="_blank" rel="noopener noreferrer">Paper, Appendix C</a> · <a href="https://yujie-jia.github.io/touch-what-matters/#model-inputs" target="_blank" rel="noopener noreferrer">Explore the images</a> · [Main scores](../results/) · <a href="https://huggingface.co/datasets/jyj1007/touch-what-matters/resolve/main/agent-inputs.zip" target="_blank" rel="noopener noreferrer">Download the frozen images</a>
 
 This exploratory analysis followed the 252 main trials. It reuses the 14 first-block R5 packets. The 28 additional responses are kept separate from the main scores.
 
