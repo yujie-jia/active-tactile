@@ -1,0 +1,11 @@
+Identify one hidden object from the 14 names below. The robot makes three consecutive vertical presses through foam at the same placement. The internal camera tracks 24 markers on the sensor. Neither the camera nor the displacement maps show the object's outline directly. The force is the response of the foam, probe, support and object together. A common outward field or a smooth force loop alone is not diagnostic of the object's identity. Use only these images and the names, without tools, examples or previous trials.
+
+There are 18 images in three identical groups of six. Each press has one signed displacement timeline (x right, y down, positive orange and negative blue, +/-10 px), four field sheets in time order (left to right, then down), then a force plot. Zero seconds is bottom arrival. The three entries of a field cell are magnitude, dx and dy in px, top to bottom. The force plot shows force over time at the top, force vs downward travel and a hold inset below. Travel includes the approach. The inset is cropped to 10-20 N. Blue, brown and green mark loading, hold and unloading.
+
+First report two measurements for each of the three presses in order:
+- peak_N: estimate the maximum axial force in newtons from each TOP force-time plot (images 6, 12 and 18). Use the full plot, not the inset.
+- cell_px: on each field sheet labeled 3 of 4 (images 4, 10 and 16), use the UPPER LEFT small map (about +0.33 s). Copy the bold magnitude in its BOTTOM RIGHT cell, row 6, column C4. Use the first of the three numbers in that cell.
+Use null for any individual measurement you cannot read. Then choose the single most likely object from the supplied list, considering all the observations including spatial asymmetry, contact duration and changes across the three presses. Use the letter assigned in this list. Make a best choice even if uncertain. Return only a JSON object with keys in this order: "peak_N" (array of three numbers or nulls), "cell_px" (array of three numbers or nulls), "choice" (one letter), "evidence" (one brief sentence describing an observable feature).
+
+Candidates:
+<same ordered names as the corresponding first-block R5 task, with fixed or deranged letters>

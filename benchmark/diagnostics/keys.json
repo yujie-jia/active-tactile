@@ -1,0 +1,198 @@
+[
+  {
+    "trial_id": "dc645bdbd8ef58bfa49c",
+    "condition": "fixed",
+    "source_trial": "d0cf4c04c4d547d5d654",
+    "target": "D",
+    "shown_ids_in_original_A_to_N_order": "ABCDEFGHIJKLMN"
+  },
+  {
+    "trial_id": "06ff36df4322da81b97d",
+    "condition": "remap",
+    "source_trial": "d0cf4c04c4d547d5d654",
+    "target": "D",
+    "shown_ids_in_original_A_to_N_order": "KFLENAIJGBHMCD"
+  },
+  {
+    "trial_id": "34e2f72f7c06881ad833",
+    "condition": "fixed",
+    "source_trial": "623c257b8ac25d82b03d",
+    "target": "A",
+    "shown_ids_in_original_A_to_N_order": "ABCDEFGHIJKLMN"
+  },
+  {
+    "trial_id": "3b401195a48e0c94f372",
+    "condition": "remap",
+    "source_trial": "623c257b8ac25d82b03d",
+    "target": "A",
+    "shown_ids_in_original_A_to_N_order": "HIDLNCJMKEGFBA"
+  },
+  {
+    "trial_id": "9f1fd8e1950b6afdbef0",
+    "condition": "fixed",
+    "source_trial": "ecf82027a632cbcd2999",
+    "target": "B",
+    "shown_ids_in_original_A_to_N_order": "ABCDEFGHIJKLMN"
+  },
+  {
+    "trial_id": "87197a27e75a7ca684d8",
+    "condition": "remap",
+    "source_trial": "ecf82027a632cbcd2999",
+    "target": "B",
+    "shown_ids_in_original_A_to_N_order": "FEHJIGKBNMCALD"
+  },
+  {
+    "trial_id": "53e7380d3a9a7dfccb68",
+    "condition": "fixed",
+    "source_trial": "49134d66e0bc9da80872",
+    "target": "E",
+    "shown_ids_in_original_A_to_N_order": "ABCDEFGHIJKLMN"
+  },
+  {
+    "trial_id": "849e7ed9da94026c8b51",
+    "condition": "remap",
+    "source_trial": "49134d66e0bc9da80872",
+    "target": "E",
+    "shown_ids_in_original_A_to_N_order": "KLAHJBFIECDMNG"
+  },
+  {
+    "trial_id": "7bab8dd2063c25cbbaeb",
+    "condition": "fixed",
+    "source_trial": "b614fc807b263e110cd2",
+    "target": "K",
+    "shown_ids_in_original_A_to_N_order": "ABCDEFGHIJKLMN"
+  },
+  {
+    "trial_id": "0bcea1b04f6acaae92bb",
+    "condition": "remap",
+    "source_trial": "b614fc807b263e110cd2",
+    "target": "K",
+    "shown_ids_in_original_A_to_N_order": "LGJFHBNAKDIMEC"
+  },
+  {
+    "trial_id": "6c059559dbc2d093fd4f",
+    "condition": "fixed",
+    "source_trial": "7a91184eeb05473fa6dd",
+    "target": "F",
+    "shown_ids_in_original_A_to_N_order": "ABCDEFGHIJKLMN"
+  },
+  {
+    "trial_id": "5ee3d0b1f84631599ef9",
+    "condition": "remap",
+    "source_trial": "7a91184eeb05473fa6dd",
+    "target": "F",
+    "shown_ids_in_original_A_to_N_order": "FGNIJCEKMAHBDL"
+  },
+  {
+    "trial_id": "4745130bb23c20d4b3dc",
+    "condition": "fixed",
+    "source_trial": "58bf3dc4e770ee5a9fa7",
+    "target": "N",
+    "shown_ids_in_original_A_to_N_order": "ABCDEFGHIJKLMN"
+  },
+  {
+    "trial_id": "0119b97b34099759837d",
+    "condition": "remap",
+    "source_trial": "58bf3dc4e770ee5a9fa7",
+    "target": "N",
+    "shown_ids_in_original_A_to_N_order": "KDNHIMJFAECGLB"
+  },
+  {
+    "trial_id": "dff87e75d4948d529240",
+    "condition": "fixed",
+    "source_trial": "6d8dbeb8b78cd1e3321f",
+    "target": "I",
+    "shown_ids_in_original_A_to_N_order": "ABCDEFGHIJKLMN"
+  },
+  {
+    "trial_id": "9d10438832c93f0dd9b0",
+    "condition": "remap",
+    "source_trial": "6d8dbeb8b78cd1e3321f",
+    "target": "I",
+    "shown_ids_in_original_A_to_N_order": "DKHJFMBCAELNIG"
+  },
+  {
+    "trial_id": "d708387b229f8520a304",
+    "condition": "fixed",
+    "source_trial": "424acd57e82ef5e08c9a",
+    "target": "G",
+    "shown_ids_in_original_A_to_N_order": "ABCDEFGHIJKLMN"
+  },
+  {
+    "trial_id": "90d0e2e20f032737823f",
+    "condition": "remap",
+    "source_trial": "424acd57e82ef5e08c9a",
+    "target": "G",
+    "shown_ids_in_original_A_to_N_order": "ENJLBDFKCMIGAH"
+  },
+  {
+    "trial_id": "5187a37fc46f22fe3539",
+    "condition": "fixed",
+    "source_trial": "305cf03d1993d6cf42d8",
+    "target": "L",
+    "shown_ids_in_original_A_to_N_order": "ABCDEFGHIJKLMN"
+  },
+  {
+    "trial_id": "ac87e7485682d688deb5",
+    "condition": "remap",
+    "source_trial": "305cf03d1993d6cf42d8",
+    "target": "L",
+    "shown_ids_in_original_A_to_N_order": "KDBMIJEALFHNCG"
+  },
+  {
+    "trial_id": "fee4f0062eed7d0e5e66",
+    "condition": "fixed",
+    "source_trial": "974fdbf56d0d508607a1",
+    "target": "M",
+    "shown_ids_in_original_A_to_N_order": "ABCDEFGHIJKLMN"
+  },
+  {
+    "trial_id": "26b5b666d0d8610ad938",
+    "condition": "remap",
+    "source_trial": "974fdbf56d0d508607a1",
+    "target": "M",
+    "shown_ids_in_original_A_to_N_order": "EFGKJALBDIHMNC"
+  },
+  {
+    "trial_id": "eb59b93c6a9e1c984caf",
+    "condition": "fixed",
+    "source_trial": "3b896ba05483198cb80e",
+    "target": "J",
+    "shown_ids_in_original_A_to_N_order": "ABCDEFGHIJKLMN"
+  },
+  {
+    "trial_id": "dd7adede5d127f7a3fa9",
+    "condition": "remap",
+    "source_trial": "3b896ba05483198cb80e",
+    "target": "J",
+    "shown_ids_in_original_A_to_N_order": "KCNLHMAIEDJFGB"
+  },
+  {
+    "trial_id": "e6ff72151a3328550120",
+    "condition": "fixed",
+    "source_trial": "f07b3bcea1f8bd348912",
+    "target": "H",
+    "shown_ids_in_original_A_to_N_order": "ABCDEFGHIJKLMN"
+  },
+  {
+    "trial_id": "860d47001c30d850b7a4",
+    "condition": "remap",
+    "source_trial": "f07b3bcea1f8bd348912",
+    "target": "H",
+    "shown_ids_in_original_A_to_N_order": "FDNGLKBMAHJIEC"
+  },
+  {
+    "trial_id": "01695c28a2dfc1b6572b",
+    "condition": "fixed",
+    "source_trial": "8e95d6e9e07e043a3779",
+    "target": "C",
+    "shown_ids_in_original_A_to_N_order": "ABCDEFGHIJKLMN"
+  },
+  {
+    "trial_id": "1996e9d9012f0a961c89",
+    "condition": "remap",
+    "source_trial": "8e95d6e9e07e043a3779",
+    "target": "C",
+    "shown_ids_in_original_A_to_N_order": "JAGMCDKBFLEHNI"
+  }
+]

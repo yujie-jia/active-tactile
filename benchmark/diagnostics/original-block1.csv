@@ -1,0 +1,15 @@
+﻿trial_id,repeat,representation,target,status,prediction,ranking,weight1,weight2,weight3,gap,top1,top2,top3
+d0cf4c04c4d547d5d654,1,R5,D,ok,C,CKF,45,35,20,10,0,0,0
+623c257b8ac25d82b03d,1,R5,A,ok,K,KCN,48,34,18,14,0,0,0
+ecf82027a632cbcd2999,1,R5,B,ok,C,CFK,43,34,23,9,0,0,0
+49134d66e0bc9da80872,1,R5,E,ok,C,CKF,46,32,22,14,0,0,0
+b614fc807b263e110cd2,1,R5,K,ok,C,CKF,45,35,20,10,0,1,1
+7a91184eeb05473fa6dd,1,R5,F,ok,C,CKF,48,32,20,16,0,0,1
+58bf3dc4e770ee5a9fa7,1,R5,N,ok,N,NKC,42,33,25,9,1,1,1
+6d8dbeb8b78cd1e3321f,1,R5,I,ok,C,CKF,48,32,20,16,0,0,0
+424acd57e82ef5e08c9a,1,R5,G,ok,C,CKF,45,32,23,13,0,0,0
+305cf03d1993d6cf42d8,1,R5,L,ok,C,CKF,48,30,22,18,0,0,0
+974fdbf56d0d508607a1,1,R5,M,ok,C,CFK,48,30,22,18,0,0,0
+3b896ba05483198cb80e,1,R5,J,ok,C,CKF,48,32,20,16,0,0,0
+f07b3bcea1f8bd348912,1,R5,H,ok,D,DCK,43,32,25,11,0,0,0
+8e95d6e9e07e043a3779,1,R5,C,ok,K,KCN,45,35,20,10,0,1,1

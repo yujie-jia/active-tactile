@@ -1,29 +1,41 @@
-# Touch What Matters · Active Tactile
+# Touch What Matters
 
-机器人隔着两层海绵按压同一件物体三次。只改变模型收到的表示，能从 A–N 的 14 件候选物中认出哪一件？
+**Can a robot identify an object hidden between two layers of foam using touch alone?**
 
-[在线审阅五种输入](https://yujie-jia.github.io/touch-what-matters/#experiments) · [Hugging Face 数据与试题](https://huggingface.co/datasets/jyj1007/touch-what-matters) · [独立复算包](https://huggingface.co/datasets/jyj1007/touch-what-matters/resolve/main/reproduce.zip) · [评测代码与复现](benchmark/) · [网站源码](https://github.com/yujie-jia/touch-what-matters)
+<a href="https://yujie-jia.github.io/touch-what-matters/" target="_blank" rel="noopener noreferrer">Interactive study</a> · [Paper PDF](paper/Touch-What-Matters.pdf) · <a href="https://huggingface.co/datasets/jyj1007/touch-what-matters" target="_blank" rel="noopener noreferrer">Dataset</a> · <a href="https://yujie-jia.github.io/touch-what-matters/#model-inputs" target="_blank" rel="noopener noreferrer">Model inputs</a> · <a href="https://yujie-jia.github.io/touch-what-matters/#results" target="_blank" rel="noopener noreferrer">Results</a> · [Reproduction guide](benchmark/) · [BibTeX](paper/Touch-What-Matters.bib)
 
-**Touch What Matters** evaluates 14-way recognition through foam. All five views use the same three recorded presses per object. The [benchmark guide](benchmark/) explains how to inspect a trial, run a fresh agent and reproduce the scores.
+[![A robot pressing through foam, three measured press cycles, the 14 candidates and five input views](paper/overview.png)](https://yujie-jia.github.io/touch-what-matters/#paper)
 
-## 先看一次真实按压
+**NanoGenerator Group 6** · <a href="https://yujie-jia.github.io/touch-what-matters/#paper" target="_blank" rel="noopener noreferrer">Touch What Matters: Evaluating Five Tactile Views for Object Recognition Through Foam</a> · Research manuscript, December 2026
 
-打开[卤蛋的时空位移](https://yujie-jia.github.io/touch-what-matters/?object=N&view=R3#model-inputs)，暂停在保持起点。切换物体可以对照相同时刻。点「模型实收图片」可查看实际提交的匿名 JPEG。实物照片只供访客辨认。
+A robot presses each hidden object three times at a single placement. We ask one multimodal model to identify it from 14 names. The recording stays fixed while the input changes. The camera and displacement views each yielded 3/42 correct first choices, yet their predictions differed on all 42 paired trials.
 
-| 配置 | 每题的三次按压如何呈现 | 图片数 |
-| --- | --- | ---: |
-| R1 原始图像 | 静止参考帧，另加每次按压的 4 张时间拼图 | 13 |
-| R2 空间位移 | 每次按压各一张保持期中位位移场 | 3 |
-| R3 时空位移 | 全程 24 个点的水平和垂直位移时序，每次另有 80 个时刻的位移场 | 15 |
-| R4 力与行程 | 校正后的法向力时序、力与下压行程曲线、保持期局部图 | 3 |
-| R5 融合 | 按轮次组合 R3 和 R4 的原图 | 18 |
-| L0 纯语言对照 | 只给候选词表和任务要求 | 0 |
+## 从一次真实按压开始
 
-14 件实物各有一个摆放位置。每题首选决定 Top-1，第二、第三名用于补充统计。每种配置运行三轮。空压只用于检查系统响应。下压力同时受夹层、支撑、样品和设备影响，不能直接推断材料刚度。
+<a href="https://yujie-jia.github.io/touch-what-matters/#film" target="_blank" rel="noopener noreferrer">观看实验短片</a> · <a href="https://yujie-jia.github.io/touch-what-matters/#setup" target="_blank" rel="noopener noreferrer">了解实验装置</a> · <a href="https://yujie-jia.github.io/touch-what-matters/#model-experiments" target="_blank" rel="noopener noreferrer">模型实验</a> · <a href="https://yujie-jia.github.io/touch-what-matters/#human-experiments" target="_blank" rel="noopener noreferrer">人工实验</a> · <a href="https://yujie-jia.github.io/touch-what-matters/#team" target="_blank" rel="noopener noreferrer">团队</a>
 
-### A–N 识别结果
+机器人隔着海绵下压、保持、抬起。探头内相机记录 24 个标记点的运动，机械臂记录法向力和下压行程。对同一件实物，我们把同一组三次按压展示给模型，观察输入方式怎样影响它从 A–N 中选出的答案。另有仅含海绵的空压记录，用于检查系统响应。
 
-主配置 R3 在 42 题中有 35 次首选纸巾，首选命中 3/42（7.14%），与均匀随机基准相同。R5 融合的 Top-3 最高，为 13/42（30.95%），首选也只命中 3 题。
+1. 打开<a href="https://yujie-jia.github.io/touch-what-matters/?object=N&view=R3#model-inputs" target="_blank" rel="noopener noreferrer">卤蛋的时空位移</a>，暂停在保持起点，比较三次按压。
+2. 切换到<a href="https://yujie-jia.github.io/touch-what-matters/?object=H&view=R5#model-inputs" target="_blank" rel="noopener noreferrer">牛肉</a>或<a href="https://yujie-jia.github.io/touch-what-matters/?object=M&view=R5#model-inputs" target="_blank" rel="noopener noreferrer">黑笔</a>，拖动时间轴，观察位移与力的变化。在同一页面切换实物能保留按压轮次和相对时间。
+3. 点击「模型实收图片」查看当题提交的匿名 JPEG。实物照片和回放视频只供审阅。也可以下载<a href="https://huggingface.co/datasets/jyj1007/touch-what-matters/resolve/main/review.zip" target="_blank" rel="noopener noreferrer">离线审阅包</a>。
+
+## 五种观测条件
+
+| 配置 | 每题如何呈现相同的三次按压 | 图片数 |
+|---|---|---:|
+| R1 原始触觉图像 | 静止参考图，每次按压 80 个采样时刻，分成 4 页 | 13 |
+| R2 空间位移 | 每轮一张 6×4 标记点保持期中位位移场 | 3 |
+| **R3 时空位移** | 水平和竖直分量逐帧时序，每轮另有 80 张位移场拼成 4 页 | 15 |
+| R4 力与行程 | 校正后的法向力时序、力与行程曲线、保持期局部图 | 3 |
+| R5 融合 | 按轮次组合 R3 和 R4 的相同图片 | 18 |
+| L0 文字对照 | 同一候选名单和作答要求，不提供触觉信息 | 0 |
+
+分量色标固定为 ±10 px，位移模长为 0–10 px。各物体共用采样与绘图规则。力和行程反映探头、上下海绵、实物和支撑的共同响应，不能直接推断材料刚度。采集组 08 的正式标签经采集者核实为 F 威化饼干。
+
+## 十四选一识别结果
+
+使用 `gpt-6.3-astra`，每题启动全新会话。14 件物体 × 6 种条件 × 3 轮共 252 题。每组 42 题来自相同的 14 份三次按压记录。首选决定识别结果。Top-2 和 Top-3 是同一次回答的辅助统计。
 
 | View · 输入 | Top-1 | Top-2 | Top-3 |
 |---|---:|---:|---:|
@@ -35,10 +47,51 @@
 | L0 纯语言 | 3/42 (7.14%) | 4/42 (9.52%) | 9/42 (21.43%) |
 | Uniform · 均匀随机 | 7.14% | 14.29% | 21.43% |
 
-同一模型 gpt-6.3-astra，252 个独立试题会话。均匀随机行按候选数计算。[逐题作答与误差分析](benchmark/results/) · [在线结果](https://yujie-jia.github.io/touch-what-matters/#results)
+主配置 R3 的 42 次首选中有 35 次是纸巾，R1 有 34 次是卤蛋。两组分别命中 3 次。R5 前三项多命中 3 次，去掉卤蛋后 R3 和 R5 同为 10/39。每件物体只有一个摆放位置，本次结果不能说明新实例上的识别表现。网站另列<a href="https://yujie-jia.github.io/touch-what-matters/#human-experiments" target="_blank" rel="noopener noreferrer">一名参与者的手触记录</a>，人的探索方式与模型不同。
 
+**附录 C 的补充诊断**　另外 28 次会话要求模型先报告指定的位移和力峰值，再选择一个物体。模型读对 84 个指定位移，峰值力平均绝对误差为 0.033 N，却只有 2 次选对物体。这些数据不计入上表。[查看提示、逐题读数和字母重排](benchmark/diagnostics/)
+
+## 复核与引用
+
+| 目标 | 文件与操作 |
+|---|---|
+| 浏览逐题作答和各物体表现 | [结果解读](benchmark/results/) · [原始回答](benchmark/results/responses.jsonl) · [混淆矩阵](benchmark/results/confusion/) |
+| 从已公开的回答重算 | 下载<a href="https://huggingface.co/datasets/jyj1007/touch-what-matters/resolve/main/reproduce.zip" target="_blank" rel="noopener noreferrer">复算包</a>，在 `scoring-kit` 下执行下列命令，无需访问模型 |
+| 调用新模型 | <a href="https://huggingface.co/datasets/jyj1007/touch-what-matters/resolve/main/agent-inputs.zip" target="_blank" rel="noopener noreferrer">独立试题包</a> · [运行步骤](benchmark/README.md) · [固定协议](benchmark/protocol/freeze.json) |
+| 检查原始信号 | <a href="https://huggingface.co/datasets/jyj1007/touch-what-matters/tree/main/processed" target="_blank" rel="noopener noreferrer">处理后数据</a> · <a href="https://huggingface.co/datasets/wzlllong/active-tactile-3cycles" target="_blank" rel="noopener noreferrer">采集来源</a> · [质检表](benchmark/protocol/cycles.csv) |
+| 查看网站实现 | <a href="https://github.com/yujie-jia/touch-what-matters" target="_blank" rel="noopener noreferrer">项目网站源码</a> |
+
+~~~sh
+python -m pip install numpy==2.2.6
+python pipeline/score.py --input results/responses.jsonl --out recomputed
+python pipeline/alignment.py --results recomputed
+python compare.py
+~~~
+
+<details>
+<summary>引用论文 · Cite this paper</summary>
+
+~~~bibtex
+@misc{nanogenerator2026touch,
+  author = {{NanoGenerator Group 6}},
+  title = {{Touch What Matters}: Evaluating Five Tactile Views for Object Recognition Through Foam},
+  year = {2026},
+  howpublished = {Research manuscript},
+  url = {https://yujie-jia.github.io/touch-what-matters/paper/Touch-What-Matters.pdf}
+}
+~~~
+
+</details>
 
 ## 采集与回放软件 · Linux
+
+下方保留了设备软件、模拟记录和离线验证步骤。模型测评使用实测数据，软件示例使用模拟轨迹。连接真实设备前请先阅读[操作手册](software/README.md)和运动限制。
+
+> **联动仅限已在现场核验的悬空路径，禁止用于样品按压。** 当前程序没有接触力截止。界面 STOP 不能替代实体急停。
+
+<details>
+<summary>展开软件安装、回放、记录格式与设备限制</summary>
+
 
 软件把触觉相机的 24 个标记点、UR 机械臂的六维力与力矩、工具中心点（TCP）位移和事件对齐到一条时间轴。下图来自随软件提供的模拟记录。上面的识别评测使用真实压测数据。
 
@@ -100,7 +153,7 @@ chmod +x setup.sh run.sh launch-desktop.sh
 
 ### 记录文件
 
-默认在 `software/data/` 下为每次实验创建独立目录。仓库只附带模拟示例，本机设备配置、真实实验、人工记录和运行日志均已排除。
+默认在 `software/data/` 下为每次实验创建独立目录。软件数据目录只附带模拟示例。完整的真实采集记录与本机配置未纳入软件数据目录。
 
 | 文件 | 用途 |
 | --- | --- |
@@ -134,3 +187,5 @@ chmod +x setup.sh run.sh launch-desktop.sh
 | `./run.sh test` | 无硬件自动化测试 |
 
 当前已知失败项为 [`test_motion_stops_dwell`](software/tests/test_dwell.py)，覆盖上文提到的停留速度检查。离线验证不覆盖真实机械臂运动。
+
+</details>

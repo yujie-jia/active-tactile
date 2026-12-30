@@ -1,0 +1,7 @@
+*.csv -text
+*.json -text
+*.jsonl -text
+*.txt -text
+*.py -text
+agent/** -text
+protocol/** -text

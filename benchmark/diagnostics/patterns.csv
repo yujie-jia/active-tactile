@@ -1,0 +1,7 @@
+﻿view,valid,mode,mode_n,unique_top1,most_frequent_set,set_count,mentions,mentions_n,N_mentions,N_within_05,N_correct,top1_given_first
+R1,42,N,34,4,EIN,26,round,38,0,0,0,5
+R2,42,C,37,3,CFK,34,outward,39,0,0,0,3
+R3,42,C,35,6,CFK,28,outward,36,0,0,0,3
+R4,42,C,16,6,CKN,31,hysteresis,39,18,18,1,1
+R5,41,C,34,4,CFK,30,outward,29,3,2,0,2
+L0,42,J,35,4,CFJ,23,^$,42,0,0,0,4

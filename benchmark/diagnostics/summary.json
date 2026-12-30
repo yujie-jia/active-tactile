@@ -1,0 +1,121 @@
+{
+  "fixed": {
+    "n": 14,
+    "valid": 14,
+    "hits": 2,
+    "all_six": 14,
+    "hits_given_all_six": 2,
+    "decoded": {
+      "K": 5,
+      "C": 7,
+      "N": 2
+    },
+    "shown": {
+      "K": 5,
+      "C": 7,
+      "N": 2
+    },
+    "same_as_original": 3,
+    "peak_N": {
+      "n": 42,
+      "read": 42,
+      "within": 42,
+      "mae": 0.03673,
+      "median": 0.03019,
+      "exact": 0
+    },
+    "cell_px": {
+      "n": 42,
+      "read": 42,
+      "within": 42,
+      "mae": 0.0,
+      "median": 0.0,
+      "exact": 42
+    }
+  },
+  "remap": {
+    "n": 14,
+    "valid": 14,
+    "hits": 0,
+    "all_six": 14,
+    "hits_given_all_six": 0,
+    "decoded": {
+      "C": 8,
+      "K": 3,
+      "N": 3
+    },
+    "shown": {
+      "L": 1,
+      "G": 1,
+      "H": 4,
+      "D": 1,
+      "C": 1,
+      "N": 4,
+      "B": 1,
+      "I": 1
+    },
+    "same_as_original": 7,
+    "peak_N": {
+      "n": 42,
+      "read": 42,
+      "within": 42,
+      "mae": 0.02998,
+      "median": 0.02912,
+      "exact": 0
+    },
+    "cell_px": {
+      "n": 42,
+      "read": 42,
+      "within": 42,
+      "mae": 0.0,
+      "median": 0.0,
+      "exact": 42
+    }
+  },
+  "both": {
+    "n": 28,
+    "valid": 28,
+    "hits": 2,
+    "all_six": 28,
+    "hits_given_all_six": 2,
+    "decoded": {
+      "K": 8,
+      "C": 15,
+      "N": 5
+    },
+    "shown": {
+      "K": 5,
+      "L": 1,
+      "C": 8,
+      "G": 1,
+      "H": 4,
+      "D": 1,
+      "N": 6,
+      "B": 1,
+      "I": 1
+    },
+    "same_as_original": 10,
+    "peak_N": {
+      "n": 84,
+      "read": 84,
+      "within": 84,
+      "mae": 0.03335,
+      "median": 0.02968,
+      "exact": 0
+    },
+    "cell_px": {
+      "n": 84,
+      "read": 84,
+      "within": 84,
+      "mae": 0.0,
+      "median": 0.0,
+      "exact": 84
+    }
+  },
+  "pairs": {
+    "valid": 14,
+    "same_letter": 0,
+    "same_name": 6,
+    "original_block1_hits": 1
+  }
+}

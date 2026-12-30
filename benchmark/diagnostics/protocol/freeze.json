@@ -1,0 +1,15 @@
+{
+  "utc": "2026-12-30T02:45:25.524082+00:00",
+  "seed": 20261230,
+  "model": "gpt-6.3-astra",
+  "effort": "low",
+  "purpose": "Exploratory post hoc check. No changes to the official scores.",
+  "plan": "28 fresh sessions. Original R5 block 1 images and list order. Identical measurement-first prompt and one choice. Derange all 14 IDs in one of each pair. No retries. Report top1 after reversing ID mapping, agreement by letter and by name, peak errors <=0.50 N and cell errors <=0.10 px (rounded display). Record missing as failures and conditional MAE separately. Compare to original R5 block 1 descriptively. Readings correlated across runs and presses.",
+  "hashes": {
+    "agent/trials.jsonl": "fad74d31575505f68e94b0efa2d4c0114276a30029a5d7bdeb7d2fb95b985f55",
+    "agent/checksums.csv": "9dd13f302d60a0f106a93726b90b1dc9f305fa4589cf87732a179f8e7dc948f0",
+    "keys.json": "67085322a0a69a5e3dfaff00f4065e907cdb3ce198230476352aef5d2490ca19",
+    "prompt.txt": "9129d7d421fd8715ad36029ca88359ed5b58143211ad8300aef2bebb2f359f55",
+    "diagnostic_runner.py": "2f4946ada911bdf588009062030c7db0321ba6cf73cfe3b77ded85ab8c75473e"
+  }
+}
